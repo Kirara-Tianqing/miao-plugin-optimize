@@ -1,6 +1,6 @@
 # miao-plugin-optimize
 
-给 [miao-plugin](https://github.com/Yoimiya-Kokomi/miao-plugin) 的两个运行时增强，**不修改 miao 的任何文件**：
+给 [miao-plugin](https://github.com/Yoimiya-Kokomi/miao-plugin) 的增强，**不修改 miao 的任何文件**：
 
 1. **面板服务失败自动切换米游社接口** —— MiniGG / Mihomo 等第三方面板接口挂掉时，自动改用米游社接口重试，不再只回一句“更新面板失败”；
 2. **练度统计深色护眼主题** —— 接管 `character/profile-stat` 模板，重做配色、徽标与列宽，数据完全沿用 miao。
