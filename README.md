@@ -42,8 +42,10 @@
 
 ```bash
 cd Yunzai/plugins
-git clone https://github.com/Kirara-Tianqing/miao-plugin-optimize
-
+# github
+git clone https://github.com/Kirara-Tianqing/miao-plugin-optimize.git
+# gitee
+git clone https://gitee.com/Kokomitianqing/miao-plugin-optimize.git
 # 重启机器人
 pm2 restart TRSS-Yunzai
 ```
