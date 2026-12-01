@@ -15,7 +15,15 @@
 
 ---
 
+## 效果展示
 
+**练度统计**（`#练度统计` / `*练度统计`）
+
+<img src="images/stat.webp" width="500" alt="面板练度统计">
+
+**天赋统计**（`#天赋统计` / `*天赋统计`）
+
+<img src="images/talent.webp" width="500" alt="天赋统计">
 
 ## 命令
 

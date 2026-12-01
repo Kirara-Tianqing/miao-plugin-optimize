@@ -12,8 +12,11 @@
     font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
     font-size: 14px;
   }
+  /* 面板宽度：两种模式各自独立，改这里互不影响 */
+  #container.stat { width: 750px; }    /* 练度统计（武器 / 圣遗物） */
+  #container.talent { width: 750px; }  /* 天赋统计（周本 / 天赋书） */
+
   #container {
-    width: 750px;
     padding: 20px 22px 16px;
     border-radius: 20px;
     background: linear-gradient(168deg, #1b202b 0%, #161a22 100%);
@@ -42,9 +45,9 @@
   }
   .pt-row:nth-child(even) { background: rgba(255, 255, 255, .028); }
   .pt-row.gs.stat   { grid-template-columns: 42px minmax(75px, 1fr) 56px 44px 44px 44px 135px 120px; }
-  .pt-row.gs.talent { grid-template-columns: 42px minmax(75px, 1fr) 56px 44px 44px 44px 135px 120px; }
+  .pt-row.gs.talent { grid-template-columns: 42px minmax(75px, 1fr) 56px 44px 44px 44px 95px 150px; }
   .pt-row.sr.stat   { grid-template-columns: 42px minmax(75px, 1fr) 44px 44px 44px 44px 135px 120px; }
-  .pt-row.sr.talent { grid-template-columns: 42px minmax(75px, 1fr) 44px 44px 44px 44px 135px 120px; }
+  .pt-row.sr.talent { grid-template-columns: 42px minmax(75px, 1fr) 44px 44px 44px 44px 95px 150px; }
 
   .pt-thead {
     min-height: 40px; border-bottom: 1px solid rgba(255, 255, 255, .08);
@@ -58,6 +61,7 @@
   .c-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .c-lv, .c-cons, .c-fetter { text-align: center; }
   .c-tal { text-align: center; }
+  .c-tal .mat { justify-content: center; }
 
   .face {
     width: 44px; height: 44px; flex: 0 0 auto; border-radius: 13px;
@@ -179,11 +183,11 @@
 {{set isSr = game === 'sr'}}
 {{set stats = (info && info.stats) || {} }}
 {{set ut = updateTime || {} }}
-<div id="container">
+<div id="container" class="{{mode === 'talent' ? 'talent' : 'stat'}}">
   <div class="pt-head">
     <div>
-      <div class="pt-title">{{isSr ? '星穹铁道' : '原神'}} <span>· 面板练度统计</span></div>
-      <div class="pt-sub">UID <b>{{uid}}</b> · 共 <b>{{avatars.length}}</b> 名角色{{mode === 'talent' ? ' · 天赋统计' : ''}}</div>
+      <div class="pt-title">{{isSr ? '星穹铁道' : '原神'}} <span>· {{mode === 'talent' ? '天赋统计' : '面板练度统计'}}</span></div>
+      <div class="pt-sub">UID <b>{{uid}}</b> · 共 <b>{{avatars.length}}</b> 名角色</div>
     </div>
     <div class="pt-chips">
       {{if stats.achievement}}<span class="pt-chip">成就<b>{{stats.achievement}}</b></span>{{/if}}
