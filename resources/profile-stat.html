@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1140px;
+    padding: 20px;
+    background: #12151c;
+    color: #c6d0de;
+    font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+  }
+  #container {
+    width: 750px;
+    padding: 20px 22px 16px;
+    border-radius: 20px;
+    background: linear-gradient(168deg, #1b202b 0%, #161a22 100%);
+    border: 1px solid rgba(255, 255, 255, .06);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .38);
+  }
+  .pt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 2px 6px 16px; }
+  .pt-title { font-size: 23px; font-weight: 700; color: #e4eaf4; letter-spacing: .6px; }
+  .pt-title span { color: #8fa8cc; font-weight: 600; }
+  .pt-sub { margin-top: 7px; font-size: 13px; color: #8793a7; }
+  .pt-sub b { color: #a9b7cc; font-weight: 600; }
+  .pt-chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pt-chip {
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; color: #9aa8bd;
+    background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .06);
+  }
+  .pt-chip b { color: #d3ddec; font-weight: 600; margin-left: 3px; }
+  .pt-time { color: #827f9b; }
+
+  .pt-table { border-radius: 14px; overflow: hidden; }
+  .pt-row {
+    display: grid; align-items: center; column-gap: 8px;
+    padding: 7px 12px; min-height: 58px;
+    border-bottom: 1px solid rgba(255, 255, 255, .045);
+    background: rgba(255, 255, 255, .012);
+  }
+  .pt-row:nth-child(even) { background: rgba(255, 255, 255, .028); }
+  .pt-row.gs.stat   { grid-template-columns: 42px minmax(75px, 1fr) 56px 44px 44px 44px 135px 120px; }
+  .pt-row.gs.talent { grid-template-columns: 42px minmax(75px, 1fr) 56px 44px 44px 44px 135px 120px; }
+  .pt-row.sr.stat   { grid-template-columns: 42px minmax(75px, 1fr) 44px 44px 44px 44px 135px 120px; }
+  .pt-row.sr.talent { grid-template-columns: 42px minmax(75px, 1fr) 44px 44px 44px 44px 135px 120px; }
+
+  .pt-thead {
+    min-height: 40px; border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .03) !important;
+    font-size: 12px; color: #76839a; letter-spacing: .5px;
+  }
+  .pt-thead > div { text-align: center; }
+  .pt-thead .c-name { text-align: left; padding-left: 4px; }
+
+  .c-idx { text-align: center; font-size: 12px; color: #6f7c93; }
+  .c-name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .c-lv, .c-cons, .c-fetter { text-align: center; }
+  .c-tal { text-align: center; }
+
+  .face {
+    width: 44px; height: 44px; flex: 0 0 auto; border-radius: 13px;
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(255, 255, 255, .10);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  }
+  .star5 .face { border-color: rgba(201, 168, 106, .55); box-shadow: 0 0 0 1px rgba(201, 168, 106, .18), 0 4px 12px rgba(0, 0, 0, .28); }
+  .star4 .face { border-color: rgba(155, 138, 196, .5); }
+  .name-wrap { min-width: 0; }
+  .name { font-size: 15px; color: #dde5f1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name-sub { display: flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 12.5px; color: #76839a; }
+
+  .lv {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 20px; padding: 0; border-radius: 6px;
+    font-size: 11px; font-weight: 600; color: #9aa8bd;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .13);
+  }
+  .lv.lv90 { color: #f0d49a; background: rgba(201, 168, 106, .24); border-color: rgba(201, 168, 106, .50); }
+  .lv.lv80 { color: #b7cfee; background: rgba(126, 155, 196, .22); border-color: rgba(126, 155, 196, .45); }
+  .lv.lv70 { color: #a9ccc7; background: rgba(120, 165, 155, .2); border-color: rgba(120, 165, 155, .4); }
+  .cons {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 20px; padding: 0; border-radius: 6px;
+    font-size: 11px; font-weight: 600; color: #93a1b6;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .13);
+  }
+  .cons.cons-0 { color: #5f6b7d; background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .07); }
+  .cons.cons-1, .cons.cons-2, .cons.cons-3 { color: #9fb0c7; }
+  .cons.cons-4, .cons.cons-5 { color: #b7cfee; background: rgba(126, 155, 196, .2); border-color: rgba(126, 155, 196, .4); }
+  .cons.cons-6 { color: #f0d49a; background: rgba(201, 168, 106, .24); border-color: rgba(201, 168, 106, .5); }
+  .fetter {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 22px; padding: 0; border-radius: 7px;
+    font-size: 12px; font-weight: 600; color: #e7b6c8;
+    background: rgba(214, 138, 168, .18); border: 1px solid rgba(214, 138, 168, .33);
+  }
+
+  .tal {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 26px; border-radius: 8px; font-size: 12px;
+    background: rgba(255, 255, 255, .05); color: #7f8ca1;
+  }
+  .tal.mid { background: rgba(126, 155, 196, .14); color: #9db6d6; }
+  .tal.high { background: rgba(126, 155, 196, .2); color: #c3d6ef; }
+  .tal.max { background: rgba(201, 168, 106, .2); color: #f0d49a; box-shadow: inset 0 0 0 1px rgba(201, 168, 106, .38); }
+  .tal.lv13 { background: rgba(198, 92, 92, .24); color: #f0a8a8; box-shadow: inset 0 0 0 1px rgba(198, 92, 92, .46); }
+  .tal.missing { color: #5d6879; }
+
+  .wpn { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .wpn-icon {
+    width: 38px; height: 38px; flex: 0 0 auto; border-radius: 10px;
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(255, 255, 255, .09);
+  }
+  .star5 .wpn-icon { border-color: rgba(201, 168, 106, .45); }
+  .wpn-meta { min-width: 0; }
+  .wpn-name { font-size: 13px; color: #c3cddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wpn-sub { margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+  .wbadge {
+    display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 18px; padding: 0;
+    border-radius: 5px; font-size: 10.5px; font-weight: 600; color: #9aa8bd;
+    background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .13);
+  }
+  .wbadge.w90 { color: #f0d49a; background: rgba(201, 168, 106, .24); border-color: rgba(201, 168, 106, .5); }
+  .wbadge.w80 { color: #b7cfee; background: rgba(126, 155, 196, .22); border-color: rgba(126, 155, 196, .45); }
+  .wbadge.w70 { color: #a9ccc7; background: rgba(120, 165, 155, .2); border-color: rgba(120, 165, 155, .4); }
+  .refine {
+    display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 18px; padding: 0;
+    border-radius: 5px; font-size: 10.5px; font-weight: 600; color: #b3a3cf;
+    background: rgba(155, 138, 196, .18); border: 1px solid rgba(155, 138, 196, .3);
+  }
+  .refine.refine5 {
+    color: #f0d49a; background: rgba(201, 168, 106, .24); border-color: rgba(201, 168, 106, .5);
+  }
+
+  .artis { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .artis-icons { display: flex; gap: 3px; }
+  .artis-icon {
+    width: 23px; height: 23px; border-radius: 7px;
+    background-size: cover; background-position: center;
+    background-color: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .07);
+  }
+  .artis-empty { display: inline-block; width: 23px; height: 23px; border-radius: 7px; border: 1px dashed rgba(255, 255, 255, .12); }
+  .artis-meta { min-width: 0; }
+  .arts-mark {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 64px; height: 18px; padding: 0; border-radius: 6px;
+    font-size: 10.5px; font-weight: 600; color: #8b98ad; background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .13); overflow: hidden; white-space: nowrap;
+  }
+  .arts-mark b { font-weight: 700; color: inherit; }
+  .arts-mark .amt { opacity: .75; }
+  .arts-mark.class-MAX, .arts-mark.class-SSS { color: #f0d49a; background: rgba(201, 168, 106, .24); border-color: rgba(201, 168, 106, .50); }
+  .arts-mark.class-ACE { color: #f0a8a8; background: rgba(198, 92, 92, .22); border-color: rgba(198, 92, 92, .46); }
+  .arts-mark.class-SS { color: #b3a3cf; background: rgba(155, 138, 196, .14); border-color: rgba(155, 138, 196, .26); }
+  .arts-mark.class-S, .arts-mark.class-A { color: #a9c2e2; background: rgba(126, 155, 196, .15); border-color: rgba(126, 155, 196, .26); }
+  .arts-mark.class-B, .arts-mark.class-C, .arts-mark.class-D { color: #8b98ad; background: rgba(255, 255, 255, .05); }
+  .arts-na { font-size: 11px; color: #6b7689; }
+
+  .mat { display: flex; align-items: center; gap: 8px; }
+  .mat-icon {
+    width: 26px; height: 26px; border-radius: 7px;
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .mat-text { font-size: 11px; color: #7d899e; }
+  .today .mat-text { color: #c3d6ef; }
+  .not-today { opacity: .62; }
+
+  .pt-foot { display: flex; justify-content: space-between; gap: 12px; padding: 12px 6px 0; font-size: 12px; color: #758196; }
+  .pt-foot b { color: #a3b0c4; font-weight: 600; }
+  .pt-foot .pt-tip { text-align: right; color: #6e7a90; }
+</style>
+</head>
+<body>
+{{set isSr = game === 'sr'}}
+{{set stats = (info && info.stats) || {} }}
+{{set ut = updateTime || {} }}
+<div id="container">
+  <div class="pt-head">
+    <div>
+      <div class="pt-title">{{isSr ? '星穹铁道' : '原神'}} <span>· 面板练度统计</span></div>
+      <div class="pt-sub">UID <b>{{uid}}</b> · 共 <b>{{avatars.length}}</b> 名角色{{mode === 'talent' ? ' · 天赋统计' : ''}}</div>
+    </div>
+    <div class="pt-chips">
+      {{if stats.achievement}}<span class="pt-chip">成就<b>{{stats.achievement}}</b></span>{{/if}}
+      {{if stats.wayPoint}}<span class="pt-chip">锚点<b>{{stats.wayPoint}}</b></span>{{/if}}
+      {{if stats.avatar}}<span class="pt-chip">角色<b>{{stats.avatar}}</b></span>{{/if}}
+      {{if stats.avatar5}}<span class="pt-chip">五星<b>{{stats.avatar5}}</b></span>{{/if}}
+      <span class="pt-chip pt-time">{{ut.profile || ut.mys || '暂无更新时间'}}</span>
+    </div>
+  </div>
+
+  <div class="pt-table">
+    <div class="pt-row pt-thead {{isSr ? 'sr' : 'gs'}} {{mode === 'talent' ? 'talent' : 'stat'}}">
+      <div class="c-idx">#</div>
+      <div class="c-name">角色</div>
+      {{if !isSr}}<div class="c-fetter">好感</div>{{/if}}
+      <div class="c-tal">A</div>
+      <div class="c-tal">E</div>
+      <div class="c-tal">Q</div>
+      {{if isSr}}<div class="c-tal">T</div>{{/if}}
+      {{if mode === 'talent'}}
+      <div class="c-tal">周本</div>
+      <div class="c-tal">天赋书</div>
+      {{else}}
+      <div>武器</div>
+      <div>圣遗物</div>
+      {{/if}}
+    </div>
+
+    {{each avatars avatar idx}}
+    {{set talent = avatar.talent || {} }}
+    {{set weapon = avatar.weapon || {} }}
+    {{set tk = isSr ? ['a','e','q','t'] : ['a','e','q'] }}
+    <div class="pt-row {{isSr ? 'sr' : 'gs'}} {{mode === 'talent' ? 'talent' : 'stat'}} {{avatar.star === 5 ? 'star5' : 'star4'}}">
+      <div class="c-idx">{{idx + 1}}</div>
+      <div class="c-name">
+        <div class="face" style="background-image:url({{_miao_path}}{{avatar.face}})"></div>
+        <div class="name-wrap">
+          <div class="name">{{avatar.abbr || avatar.name}}</div>
+          <div class="name-sub"><span class="lv {{avatar.level >= 90 ? 'lv90' : (avatar.level >= 80 ? 'lv80' : (avatar.level >= 70 ? 'lv70' : 'lv0'))}}">Lv.{{avatar.level}}</span><span class="cons cons-{{avatar.cons}}">{{avatar.cons}}{{isSr ? '魂' : '命'}}</span></div>
+        </div>
+      </div>
+      {{if !isSr}}
+      <div class="c-fetter"><span class="fetter">{{['空','荧','旅行者','奇偶·男性','奇偶·女性'].includes(avatar.name) ? 10 : avatar.fetter}}</span></div>
+      {{/if}}
+      {{each tk key}}
+      {{set curr = talent[key] || { original: 0, level: '-' } }}
+      <div class="c-tal">
+        {{if curr.level === '-'}}
+        <span class="tal missing">-</span>
+        {{else}}
+        <span class="tal {{curr.level >= 13 ? 'lv13' : (curr.level >= 10 ? 'max' : (curr.level >= 8 ? 'high' : (curr.level >= 5 ? 'mid' : 'low')))}}">{{curr.level}}</span>
+        {{/if}}
+      </div>
+      {{/each}}
+      {{if mode === 'talent'}}
+      {{set m = avatar.materials || {} }}
+      {{set wnum = {'周一/周四': 1, '周二/周五': 2, '周三/周六': 3}[m.talent ? m.talent.num : ''] || 0 }}
+      {{set isToday = (week === 6) || (wnum > 0 && (week % 3 + 1) === wnum) }}
+      <div class="c-tal">
+        <div class="mat {{isToday ? 'today' : 'not-today'}}">
+          <div class="mat-icon" style="background-image:url({{_miao_path}}{{m.weekly ? m.weekly.icon : ''}})"></div>
+        </div>
+      </div>
+      <div>
+        <div class="mat {{isToday ? 'today' : 'not-today'}}">
+          <div class="mat-icon" style="background-image:url({{_miao_path}}{{m.talent ? m.talent.icon : ''}})"></div>
+          <div class="mat-text">{{m.talent ? m.talent.label : '-'}} (周{{['1/4','2/5','3/6'][wnum - 1] || '-'}})</div>
+        </div>
+      </div>
+      {{else}}
+      <div>
+        {{if weapon.name}}
+        <div class="wpn">
+          <div class="wpn-icon" style="background-image:url({{_miao_path}}{{isSr ? (weapon.imgs ? weapon.imgs.icon2 : '') : weapon.img}})"></div>
+          <div class="wpn-meta">
+            <div class="wpn-name">{{weapon.abbr || weapon.name}}</div>
+            <div class="wpn-sub"><span class="wbadge {{weapon.level >= 90 ? 'w90' : (weapon.level >= 80 ? 'w80' : (weapon.level >= 70 ? 'w70' : 'w0'))}}">Lv.{{weapon.level}}</span><span class="refine {{weapon.affix >= 5 ? 'refine5' : ''}}">精{{weapon.affix}}</span></div>
+          </div>
+        </div>
+        {{/if}}
+      </div>
+      {{set mark = avatar.artisMark || false }}
+      {{set aimgs = (avatar.artisMark && avatar.artisMark.imgs) || (avatar.artisSet && avatar.artisSet.imgs) || [] }}
+      <div>
+        <div class="artis">
+          <div class="artis-icons">
+            {{each aimgs img}}
+            <div class="artis-icon" style="background-image:url({{_miao_path}}{{img}})"></div>
+            {{/each}}
+            {{if aimgs.length === 0}}<span class="artis-empty"></span>{{/if}}
+          </div>
+          <div class="artis-meta">
+            {{if mark}}
+            <div class="arts-mark class-{{mark.markClass || 'D'}}"><b>{{mark.markClass || '-'}}</b><span class="amt">{{mark.mark}}</span></div>
+            {{else}}
+            <div class="arts-na">暂无面板数据</div>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+      {{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="pt-foot">
+    <div>
+      {{if ut.profile}}<b>{{isSr ? '*' : '#'}}更新面板</b> {{ut.profile}}{{/if}}
+      {{if ut.mys}} · <b>米游社</b> {{ut.mys}}{{/if}}
+      {{if !ut.profile && !ut.mys}}未绑定 CK 或 CK 失效，数据可能不完整，发送 <b>{{isSr ? '*' : '#'}}更新面板</b> 可更新{{/if}}
+    </div>
+    <div class="pt-tip">天赋数据每 2 小时最多更新一次 · 发送 <b>{{isSr ? '*' : '#'}}刷新天赋</b> 可强制刷新</div>
+  </div>
+</div>
+</body>
+</html>

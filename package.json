@@ -1,0 +1,20 @@
+{
+  "name": "miao-plugin-optimize",
+  "version": "1.0.0",
+  "description": "为 miao-plugin 提供面板服务失败自动切换接口（MiniGG/Mihomo → 米游社）与练度统计深色护眼主题，不修改 miao 任何文件",
+  "type": "module",
+  "main": "index.js",
+  "keywords": [
+    "Yunzai",
+    "TRSS-Yunzai",
+    "miao-plugin",
+    "Genshin",
+    "StarRail",
+    "theme",
+    "plugin"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

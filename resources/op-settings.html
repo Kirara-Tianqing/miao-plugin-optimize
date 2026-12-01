@@ -1,0 +1,188 @@
+{{extend defaultLayout}}
+
+{{block 'css'}}
+<style>
+  html,
+  body {
+    background: #0f1117 !important;
+    color: #e6e9f0;
+  }
+  .container {
+    background: #0f1117;
+    color: #e6e9f0;
+  }
+  .copyright {
+    color: #5d6478;
+    text-shadow: none;
+  }
+  .op-wrap {
+    padding: 18px 20px 16px;
+  }
+  .op-hd {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid #232936;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .op-hd .t {
+    font-size: 23px;
+    font-weight: 700;
+    color: #e9edf5;
+    letter-spacing: .5px;
+  }
+  .op-hd .t i {
+    font-style: normal;
+    color: #38bdf8;
+  }
+  .op-hd .s {
+    font-size: 12px;
+    color: #7d879b;
+    padding-bottom: 3px;
+  }
+  .op-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .op-card {
+    background: #151924;
+    border: 1px solid #1e2431;
+    border-radius: 12px;
+    padding: 14px 16px 15px;
+  }
+  .op-card .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .op-card .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #dfe4ee;
+    white-space: nowrap;
+  }
+  .op-card .desc {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: #7d879b;
+    min-height: 40px;
+  }
+  .st {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    font-size: 12px;
+    line-height: 18px;
+    padding: 1px 10px;
+    border-radius: 999px;
+  }
+  .st i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .st.on {
+    background: rgba(34, 197, 94, .12);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, .35);
+  }
+  .st.on i {
+    background: #4ade80;
+    box-shadow: 0 0 6px rgba(74, 222, 128, .8);
+  }
+  .st.off {
+    background: rgba(148, 163, 184, .1);
+    color: #94a3b8;
+    border: 1px solid rgba(148, 163, 184, .3);
+  }
+  .st.off i {
+    background: #94a3b8;
+  }
+  .op-cmds {
+    margin-top: 14px;
+    background: #151924;
+    border: 1px solid #1e2431;
+    border-radius: 12px;
+    padding: 12px 16px 10px;
+  }
+  .op-cmds h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #9aa4b8;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+  }
+  .cmd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #1e2431;
+  }
+  .cmd:last-child {
+    border-bottom: none;
+  }
+  .cmd code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    color: #8fd7ff;
+    background: #1c2333;
+    border: 1px solid #24304a;
+    border-radius: 6px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .cmd .d {
+    font-size: 12px;
+    color: #7d879b;
+    text-align: right;
+  }
+  .op-ft {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #5d6478;
+  }
+</style>
+{{/block}}
+
+{{block 'main'}}
+<div class="op-wrap">
+  <div class="op-hd">
+    <div class="t"><i>OP</i> 设置</div>
+    <div class="s">miao-plugin-optimize v{{version}}</div>
+  </div>
+
+  <div class="op-grid">
+    {{each switches it}}
+    <div class="op-card">
+      <div class="top">
+        <div class="name">{{it.title}}</div>
+        <span class="st {{if it.on}}on{{else}}off{{/if}}"><i></i>{{if it.on}}已开启{{else}}已关闭{{/if}}</span>
+      </div>
+      <div class="desc">{{it.desc}}</div>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="op-cmds">
+    <h3>命令</h3>
+    {{each commands it}}
+    <div class="cmd"><code>{{it.cmd}}</code><span class="d">{{it.desc}}</span></div>
+    {{/each}}
+  </div>
+
+  <div class="op-ft">
+    <span>状态保存在 data/state.json · 改完即时生效</span>
+    <span>生成于 {{updatedAt}}</span>
+  </div>
+</div>
+{{/block}}
